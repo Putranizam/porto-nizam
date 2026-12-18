@@ -1,13 +1,14 @@
 export const SITE_CONFIG = {
   brand: "nizam.",
   fullName: "Muhammad Nizam Putra Rasya",
-  role: "Full-Stack Web Developer",
+  role: "Web Developer",
   status: "tersedia untuk freelance • malang, id",
-  // Ganti placeholder kontak di bawah dengan akun/nomor aktif
-  whatsappUrl: "https://wa.me/628xxxxxxxxxx",
-  email: "mailto:email@domainkamu.com",
-  githubUrl: "https://github.com/username",
-  instagramUrl: "https://instagram.com/username",
+  whatsappUrl:
+    "https://wa.me/6281930635613?text=Halo%20Nizam%2C%20saya%20tertarik%20untuk%20berdiskusi%20mengenai%20pembuatan%20website.",
+  email: "mailto:nizamputrarasya007@gmail.com",
+  emailLabel: "nizamputrarasya007@gmail.com",
+  githubUrl: "https://github.com/Putranizam",
+  instagramUrl: "https://www.instagram.com/nizmmptra_",
 };
 
 export const NAV_LINKS = [
@@ -24,19 +25,19 @@ export interface SkillGroup {
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    category: "Frontend & Styling",
+    category: "Frontend",
     items: ["HTML", "JavaScript", "Tailwind CSS", "Next.js"],
   },
   {
-    category: "Backend & Server",
+    category: "Backend",
     items: ["Node.js", "Express.js", "PHP"],
   },
   {
-    category: "Bahasa Lainnya",
+    category: "Lainnya",
     items: ["Python", "Dart", "Java"],
   },
   {
-    category: "Tools & Deployment",
+    category: "Tools",
     items: ["GitHub", "Vercel", "Cloud Firestore", "Figma", "Canva"],
   },
 ];
@@ -47,16 +48,12 @@ export const FEATURED_PROJECT = {
   category: "Web Application & Chatbot",
   description:
     "Aplikasi web interaktif yang dilengkapi fitur chatbot untuk memberikan pengalaman percakapan dan layanan informasi yang cepat kepada pengguna. Dirancang dari tahap pengembangan hingga rilis publik dengan tampilan yang ringan dan responsif di desktop maupun perangkat mobile.",
-  highlights: [
-    "Pengembangan Aplikasi Web dengan antarmuka modern dan responsif.",
-    "Integrasi Fitur Chatbot dengan alur percakapan interaktif.",
-    "Deployment Otomatis (CI/CD) melalui GitHub dan Vercel.",
-    "Konfigurasi dan integrasi domain kustom.",
-  ],
   stack: ["Node.js", "JavaScript", "Tailwind CSS", "GitHub", "Vercel"],
   liveUrl: "https://axioma.my.id",
-  domainLabel: "axioma.my.id",
-  screenshotHint: "axioma.my.id — letakkan screenshot di frontend/public/axiova.png",
+  domainLabel: "axiova.my.id",
+  imageSrc: "/axiova.png",
+  imageWidth: 1918,
+  imageHeight: 969,
 };
 
 export interface ServiceItem {
@@ -89,38 +86,5 @@ export const SERVICES: ServiceItem[] = [
     title: "Setup Deployment & Domain",
     description:
       "Bantuan deploy website ke Vercel/hosting serta penyambungan domain kustom agar website siap online.",
-  },
-];
-
-export interface WorkflowStep {
-  number: string;
-  title: string;
-  description: string;
-}
-
-export const WORKFLOW_STEPS: WorkflowStep[] = [
-  {
-    number: "01",
-    title: "Diskusi & Brief",
-    description:
-      "Ceritakan kebutuhan website, referensi tampilan, dan target waktu.",
-  },
-  {
-    number: "02",
-    title: "Desain & Pengembangan",
-    description:
-      "Perancangan antarmuka di Figma lalu proses coding frontend & backend.",
-  },
-  {
-    number: "03",
-    title: "Review & Revisi",
-    description:
-      "Cek hasil melalui link preview sementara dan sesuaikan jika ada revisi.",
-  },
-  {
-    number: "04",
-    title: "Launch",
-    description:
-      "Website siap online dengan domain kamu dan serah terima akses penuh.",
   },
 ];
