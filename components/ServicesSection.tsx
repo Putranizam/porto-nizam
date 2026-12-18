@@ -1,5 +1,5 @@
 import ScrollReveal from "@/components/ScrollReveal";
-import { SERVICES } from "@/lib/data";
+import { SERVICES, WORKFLOW_STEPS } from "@/lib/data";
 
 export default function ServicesSection() {
   return (
@@ -31,6 +31,28 @@ export default function ServicesSection() {
             </ScrollReveal>
           ))}
         </div>
+        <ScrollReveal delay={120}>
+          <div className="mt-8 border-t border-border pt-8">
+            <h3 className="mb-6 text-sm font-medium tracking-tight text-foreground">
+              Alur Kerja
+            </h3>
+            <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {WORKFLOW_STEPS.map((step) => (
+                <li key={step.number} className="flex flex-col">
+                  <span className="font-mono text-xs font-medium text-accent">
+                    {step.number}
+                  </span>
+                  <h4 className="mt-2 text-sm font-medium text-foreground">
+                    {step.title}
+                  </h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                    {step.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

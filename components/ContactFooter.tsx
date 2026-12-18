@@ -47,7 +47,7 @@ const SOCIAL_LINKS = [
     external: true,
   },
   {
-    label: SITE_CONFIG.emailLabel,
+    label: "Email",
     href: SITE_CONFIG.email,
     icon: Mail,
     external: false,
@@ -89,7 +89,7 @@ export default function ContactFooter() {
         </ScrollReveal>
 
         <ScrollReveal delay={70}>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3">
             {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
               <a
                 key={label}
@@ -100,7 +100,7 @@ export default function ContactFooter() {
                 className="inline-flex items-center gap-2 text-sm text-muted transition-[color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:text-foreground"
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="break-all">{label}</span>
+                <span>{label}</span>
               </a>
             ))}
           </div>

@@ -53,7 +53,29 @@ export const FEATURED_PROJECT = {
   domainLabel: "axiova.my.id",
   imageSrc: "/axiova.png",
   imageWidth: 1918,
-  imageHeight: 969,
+  imageHeight: 972,
+};
+
+export const CONCEPT_PROJECT = {
+  name: "Batik Celaket App",
+  badge: "UI/UX & Prototype · Concept",
+  description:
+    "Konsep aplikasi web e-commerce untuk katalog batik khas Malang — dilengkapi filter kategori motif (Sekar Jagad, Parang, Kawung, Truntum, Tulis), halaman detail produk, dan konsep fitur Kamera AI.",
+  stack: ["Figma", "Next.js", "Tailwind CSS", "UI Design"],
+  images: [
+    {
+      src: "/batik-celaket-1.jpg",
+      alt: "Preview beranda Batik Celaket App dengan banner dan kategori motif",
+      width: 393,
+      height: 856,
+    },
+    {
+      src: "/batik-celaket-2.jpg",
+      alt: "Preview katalog produk Batik Celaket App menampilkan Kemeja Kawung Gula Aren",
+      width: 395,
+      height: 857,
+    },
+  ],
 };
 
 export interface ServiceItem {
@@ -86,5 +108,34 @@ export const SERVICES: ServiceItem[] = [
     title: "Setup Deployment & Domain",
     description:
       "Bantuan deploy website ke Vercel/hosting serta penyambungan domain kustom agar website siap online.",
+  },
+];
+
+export interface WorkflowStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export const WORKFLOW_STEPS: WorkflowStep[] = [
+  {
+    number: "01",
+    title: "Diskusi & Brief",
+    description: "Membahas kebutuhan, fitur, dan target website kamu.",
+  },
+  {
+    number: "02",
+    title: "Desain & Pengembangan",
+    description: "Proses pembuatan tampilan dan fungsionalitas web.",
+  },
+  {
+    number: "03",
+    title: "Review & Revisi",
+    description: "Pengecekan bersama dan penyesuaian hingga sesuai.",
+  },
+  {
+    number: "04",
+    title: "Launch",
+    description: "Deployment, setup domain, dan serah terima proyek.",
   },
 ];

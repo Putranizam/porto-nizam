@@ -17,9 +17,9 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="mx-auto max-w-5xl px-5 pt-8 pb-10 sm:px-8 sm:pt-12 sm:pb-14 md:pt-24 md:pb-28"
+      className="mx-auto max-w-5xl px-5 pt-6 pb-10 sm:px-8 sm:pt-10 sm:pb-12 md:pt-24 md:pb-28"
     >
-      <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10 lg:gap-12">
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-10 lg:gap-12">
         {/* Left column: text & CTAs */}
         <div className="order-2 min-w-0 flex-1 md:order-1">
           <div
@@ -35,7 +35,7 @@ export default function Hero() {
 
           <h1
             style={{ animationDelay: "70ms" }}
-            className="hero-enter mt-4 max-w-3xl text-balance text-[2rem] font-medium leading-[1.15] tracking-tight text-foreground sm:text-4xl md:mt-6 md:text-5xl lg:text-[52px]"
+            className="hero-enter mt-3 max-w-3xl text-balance text-[1.875rem] font-medium leading-[1.15] tracking-tight text-foreground sm:text-4xl md:mt-6 md:text-5xl lg:text-[52px]"
           >
             {SITE_CONFIG.fullName}.
             <span className="mt-1 block text-balance font-medium text-muted md:mt-2">
@@ -45,7 +45,7 @@ export default function Hero() {
 
           <p
             style={{ animationDelay: "140ms" }}
-            className="hero-enter mt-4 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base md:mt-6 md:text-lg"
+            className="hero-enter mt-3 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base md:mt-6 md:text-lg"
           >
             Saya membantu bisnis, UMKM, dan kreator membangun website yang cepat,
             responsif, dan siap pakai — mulai dari landing page hingga sistem
@@ -54,7 +54,7 @@ export default function Hero() {
 
           <div
             style={{ animationDelay: "210ms" }}
-            className="hero-enter mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-4 md:mt-8"
+            className="hero-enter mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-4 md:mt-8"
           >
             <a
               href={SITE_CONFIG.whatsappUrl}

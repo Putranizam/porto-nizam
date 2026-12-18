@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
-import { FEATURED_PROJECT } from "@/lib/data";
+import { CONCEPT_PROJECT, FEATURED_PROJECT } from "@/lib/data";
 
 export default function ProjectSection() {
   return (
@@ -55,7 +55,7 @@ export default function ProjectSection() {
                   {FEATURED_PROJECT.description}
                 </p>
 
-                <div>
+                <div className="mb-5 lg:mb-0">
                   <a
                     href={FEATURED_PROJECT.liveUrl}
                     target="_blank"
@@ -96,7 +96,7 @@ export default function ProjectSection() {
                     width={FEATURED_PROJECT.imageWidth}
                     height={FEATURED_PROJECT.imageHeight}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 960px"
-                    className="block h-auto w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/preview:scale-[1.015]"
+                    className="block h-auto w-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/preview:scale-[1.015]"
                   />
                 </div>
               </div>
@@ -104,7 +104,69 @@ export default function ProjectSection() {
           </article>
         </ScrollReveal>
 
-        <ScrollReveal delay={120}>
+        <ScrollReveal delay={100} className="mt-6">
+          <article className="overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-border-strong">
+            {/* Top project details */}
+            <div className="grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-start lg:gap-10">
+              <div className="lg:col-span-5">
+                <div className="flex flex-wrap items-center gap-3">
+                  <h3 className="text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
+                    {CONCEPT_PROJECT.name}
+                  </h3>
+                </div>
+
+                <p className="mt-2">
+                  <span className="inline-flex items-center rounded-sm border border-border bg-background px-2 py-0.5 font-mono text-[11px] font-normal tracking-wide text-muted">
+                    {CONCEPT_PROJECT.badge}
+                  </span>
+                </p>
+
+                <ul className="mt-5 flex flex-wrap gap-1.5">
+                  {CONCEPT_PROJECT.stack.map((tech) => (
+                    <li
+                      key={tech}
+                      className="rounded-md border border-border bg-background px-2.5 py-1 font-mono text-[11px] text-muted transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-border-strong hover:text-foreground"
+                    >
+                      {tech}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="lg:col-span-7">
+                <p className="text-sm leading-relaxed text-muted sm:text-[0.9375rem]">
+                  {CONCEPT_PROJECT.description}
+                </p>
+              </div>
+            </div>
+
+            {/* Side-by-side mobile mockup preview */}
+            <div className="border-t border-border bg-background/50 p-4 sm:p-6">
+              <div className="rounded-xl border border-border bg-[#111113] p-4 sm:p-6">
+                <div className="mx-auto grid max-w-2xl grid-cols-2 gap-3 sm:gap-4">
+                  {CONCEPT_PROJECT.images.map((img) => (
+                    <div
+                      key={img.src}
+                      className="group/mockup overflow-hidden rounded-lg border border-border bg-background transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-border-strong"
+                    >
+                      <div className="relative aspect-[9/19] w-full overflow-hidden">
+                        <Image
+                          src={img.src}
+                          alt={img.alt}
+                          fill
+                          sizes="(max-width: 639px) 44vw, 310px"
+                          className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/mockup:scale-[1.015]"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </article>
+        </ScrollReveal>
+
+        <ScrollReveal delay={140}>
           <p className="mt-5 text-center text-xs text-subtle sm:text-left sm:text-sm">
             Proyek-proyek web dan desain antarmuka lainnya sedang dalam tahap
             pengembangan.
