@@ -2,17 +2,17 @@
 
 import { useEffect, useRef, useState } from "react";
 
-interface ScrollRevealProps {
+interface RevealProps {
   children: React.ReactNode;
   className?: string;
   delay?: number;
 }
 
-export default function ScrollReveal({
+export default function Reveal({
   children,
   className = "",
   delay = 0,
-}: ScrollRevealProps) {
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -39,8 +39,8 @@ export default function ScrollReveal({
         }
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -36px 0px",
+        threshold: 0.1,
+        rootMargin: "0px 0px -32px 0px",
       }
     );
 

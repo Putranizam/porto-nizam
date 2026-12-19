@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #0F0F11;
+  --color-background: #09090B;
   --color-surface: #151518;
   --color-foreground: #F4F4F5;
   --color-muted: #A1A1AA;
@@ -19,12 +19,12 @@
 }
 
 html {
-  background-color: #0F0F11;
+  background-color: #09090B;
   color: #F4F4F5;
 }
 
 body {
-  background-color: #0F0F11;
+  background-color: #09090B;
   color: #F4F4F5;
   font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
   overflow-x: clip;
@@ -37,20 +37,36 @@ body {
   color: #09090B;
 }
 
-/* Smooth GPU-only entrance animation for above-the-fold Hero elements */
-@keyframes fadeSlideUp {
+/* Smooth GPU-only hand-off entrance animations for Hero (synced with intro curtain at 1.25s) */
+@keyframes heroTextIn {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 14px, 0) translateZ(0);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) translateZ(0);
+  }
+}
+
+@keyframes heroPhotoIn {
+  from {
+    opacity: 0;
+    transform: scale(1.04) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
   }
 }
 
 .hero-enter {
-  animation: fadeSlideUp 0.55s var(--ease-smooth) both;
+  animation: heroTextIn 650ms cubic-bezier(0.22, 1, 0.36, 1) 1.25s both;
+  will-change: transform, opacity;
+}
+
+.hero-photo-enter {
+  animation: heroPhotoIn 800ms cubic-bezier(0.22, 1, 0.36, 1) 1.25s both;
   will-change: transform, opacity;
 }
 
@@ -70,13 +86,159 @@ body {
   animation: menuFadeIn 0.22s var(--ease-smooth) both;
 }
 
-/* Scroll-triggered reveal (once) — only animates opacity and transform */
+/* Intro preloader: silky 60fps+ overlapping GPU-composited choreography */
+@keyframes introDrawRect {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0.35;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes introRectFill {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes introLetterIn {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translate3d(0, 14px, 0) translateZ(0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0) translateZ(0);
+  }
+}
+
+@keyframes introDotIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateZ(0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08) translateZ(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateZ(0);
+  }
+}
+
+@keyframes introTextFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) translateZ(0);
+    letter-spacing: 0.15em;
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) translateZ(0);
+    letter-spacing: 0.22em;
+  }
+}
+
+@keyframes introProgressFill {
+  from {
+    transform: scaleX(0) translateZ(0);
+  }
+  to {
+    transform: scaleX(1) translateZ(0);
+  }
+}
+
+@keyframes introContentExit {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) translateZ(0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0) translateZ(0);
+  }
+}
+
+@keyframes introCurtainUp {
+  from {
+    transform: translate3d(0, 0, 0) translateZ(0);
+  }
+  to {
+    transform: translate3d(0, -100%, 0) translateZ(0);
+  }
+}
+
+.intro-curtain {
+  transform: translate3d(0, 0, 0) translateZ(0);
+  will-change: transform;
+  animation: introCurtainUp 650ms cubic-bezier(0.76, 0, 0.24, 1) 1.25s forwards;
+}
+
+.intro-content {
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  animation: introContentExit 350ms cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+}
+
+.intro-svg {
+  transform: translateZ(0);
+  will-change: transform, opacity;
+}
+
+.intro-rect-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  will-change: stroke-dashoffset, opacity;
+  animation: introDrawRect 550ms cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
+.intro-rect-fill {
+  opacity: 0;
+  will-change: opacity;
+  animation: introRectFill 400ms cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.intro-letter-n {
+  transform: translateZ(0);
+  will-change: transform, opacity, filter;
+  animation: introLetterIn 500ms cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.intro-dot {
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  animation: introDotIn 400ms cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+}
+
+.intro-caption {
+  transform: translateZ(0);
+  will-change: transform, opacity, letter-spacing;
+  animation: introTextFade 720ms cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+.intro-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(0) translateZ(0);
+  will-change: transform;
+  animation: introProgressFill 1100ms cubic-bezier(0.65, 0, 0.35, 1) 0.12s forwards;
+}
+
+/* Scroll-triggered reveal (once) — ultra-subtle opacity + 12px translate */
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 16px, 0);
+  transform: translate3d(0, 12px, 0);
   transition:
-    opacity 0.55s var(--ease-smooth),
-    transform 0.55s var(--ease-smooth);
+    opacity 450ms var(--ease-smooth),
+    transform 450ms var(--ease-smooth);
   will-change: transform, opacity;
 }
 
@@ -85,7 +247,7 @@ body {
   transform: translate3d(0, 0, 0);
 }
 
-/* Accessibility: respect user preference for reduced motion */
+/* Accessibility: respect user preference for reduced motion (without cutting off the intro choreography) */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -102,13 +264,5 @@ body {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
   }
 }

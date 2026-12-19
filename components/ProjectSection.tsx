@@ -1,23 +1,33 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import ScrollReveal from "@/components/ScrollReveal";
+import Reveal from "@/components/Reveal";
+import ImageLightbox, { type LightboxImage } from "@/components/ImageLightbox";
 import { CONCEPT_PROJECT, FEATURED_PROJECT } from "@/lib/data";
 
 export default function ProjectSection() {
+  const [selectedImage, setSelectedImage] = useState<LightboxImage | null>(
+    null
+  );
+
   return (
-    <section id="proyek" className="border-t border-border">
-      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-24">
-        <ScrollReveal className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+    <section id="proyek" className="border-t border-[#18181B]">
+      <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-24">
+        <Reveal className="mb-10 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="text-xs font-medium uppercase tracking-wider text-subtle sm:text-[13px]">
             <span className="font-mono font-normal">03 /</span> Proyek Unggulan
           </h2>
           <p className="text-sm text-muted">
-            Aplikasi web yang sudah rilis dan aktif digunakan.
+            Pilihan proyek aplikasi web dan desain antarmuka yang pernah saya
+            kerjakan.
           </p>
-        </ScrollReveal>
+        </Reveal>
 
-        <ScrollReveal delay={70}>
-          <article className="overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-border-strong">
+        {/* Axiova card */}
+        <Reveal delay={60}>
+          <article className="overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-200 hover:border-border-strong">
             {/* Top project details */}
             <div className="grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-start lg:gap-10">
               <div className="lg:col-span-5">
@@ -42,7 +52,7 @@ export default function ProjectSection() {
                   {FEATURED_PROJECT.stack.map((tech) => (
                     <li
                       key={tech}
-                      className="rounded-md border border-border bg-background px-2.5 py-1 font-mono text-[11px] text-muted transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-border-strong hover:text-foreground"
+                      className="rounded-md border border-border bg-background px-2.5 py-1 font-mono text-[11px] text-muted transition-colors duration-200 hover:border-border-strong hover:text-foreground"
                     >
                       {tech}
                     </li>
@@ -60,7 +70,7 @@ export default function ProjectSection() {
                     href={FEATURED_PROJECT.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-background px-4 py-2 text-sm font-medium text-foreground transition-[border-color,color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-accent hover:text-accent active:translate-y-0 active:scale-[0.98]"
+                    className="group inline-flex items-center gap-1.5 rounded-md border border-border-strong bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors duration-200 hover:border-accent hover:text-accent"
                   >
                     Kunjungi Website
                     <ArrowUpRight
@@ -72,40 +82,60 @@ export default function ProjectSection() {
               </div>
             </div>
 
-            {/* Browser window preview */}
+            {/* Browser window preview (clickable lightbox) */}
             <div className="border-t border-border bg-background/50 p-4 sm:p-6">
-              <div className="group/preview overflow-hidden rounded-xl border border-border bg-background transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-border-strong">
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedImage({
+                    src: FEATURED_PROJECT.imageSrc,
+                    alt: `Preview tampilan aplikasi web ${FEATURED_PROJECT.name}`,
+                    width: FEATURED_PROJECT.imageWidth,
+                    height: FEATURED_PROJECT.imageHeight,
+                    label: `${FEATURED_PROJECT.name} — ${FEATURED_PROJECT.domainLabel}`,
+                  })
+                }
+                aria-label={`Perbesar gambar ${FEATURED_PROJECT.name}`}
+                className="group block w-full cursor-zoom-in overflow-hidden rounded-xl border border-border bg-background text-left transition-colors duration-200 hover:border-border-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+              >
                 <div className="relative flex h-9 items-center justify-center border-b border-border bg-surface px-3">
                   <div
                     className="absolute left-3 flex items-center gap-1.5"
                     aria-hidden="true"
                   >
-                    <span className="h-2.5 w-2.5 rounded-full bg-border-strong transition-colors duration-300 group-hover/preview:bg-subtle" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-border-strong transition-colors duration-300 group-hover/preview:bg-subtle" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-border-strong transition-colors duration-300 group-hover/preview:bg-subtle" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-border-strong transition-colors duration-200 group-hover:bg-subtle" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-border-strong transition-colors duration-200 group-hover:bg-subtle" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-border-strong transition-colors duration-200 group-hover:bg-subtle" />
                   </div>
-                  <span className="text-xs text-subtle transition-colors duration-300 group-hover/preview:text-muted">
+                  <span className="text-xs text-subtle transition-colors duration-200 group-hover:text-muted">
                     {FEATURED_PROJECT.domainLabel}
                   </span>
                 </div>
 
-                <div className="w-full overflow-hidden bg-background">
+                <div className="relative w-full overflow-hidden bg-background">
                   <Image
                     src={FEATURED_PROJECT.imageSrc}
                     alt={`Preview tampilan aplikasi web ${FEATURED_PROJECT.name}`}
                     width={FEATURED_PROJECT.imageWidth}
                     height={FEATURED_PROJECT.imageHeight}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 960px"
-                    className="block h-auto w-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/preview:scale-[1.015]"
+                    className="block h-auto w-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015]"
                   />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-3 bottom-3 translate-y-1 rounded-md border border-[#27272A] bg-[#09090B]/85 px-2.5 py-1 text-xs text-[#F4F4F5] opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100"
+                  >
+                    Perbesar ↗
+                  </span>
                 </div>
-              </div>
+              </button>
             </div>
           </article>
-        </ScrollReveal>
+        </Reveal>
 
-        <ScrollReveal delay={100} className="mt-6">
-          <article className="overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-border-strong">
+        {/* Batik Celaket App card */}
+        <Reveal delay={90} className="mt-6">
+          <article className="overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-200 hover:border-border-strong">
             {/* Top project details */}
             <div className="grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-start lg:gap-10">
               <div className="lg:col-span-5">
@@ -125,7 +155,7 @@ export default function ProjectSection() {
                   {CONCEPT_PROJECT.stack.map((tech) => (
                     <li
                       key={tech}
-                      className="rounded-md border border-border bg-background px-2.5 py-1 font-mono text-[11px] text-muted transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-border-strong hover:text-foreground"
+                      className="rounded-md border border-border bg-background px-2.5 py-1 font-mono text-[11px] text-muted transition-colors duration-200 hover:border-border-strong hover:text-foreground"
                     >
                       {tech}
                     </li>
@@ -140,14 +170,25 @@ export default function ProjectSection() {
               </div>
             </div>
 
-            {/* Side-by-side mobile mockup preview */}
+            {/* Side-by-side mobile mockup preview (clickable lightbox) */}
             <div className="border-t border-border bg-background/50 p-4 sm:p-6">
-              <div className="rounded-xl border border-border bg-[#111113] p-4 sm:p-6">
+              <div className="rounded-xl border border-border bg-[#111113] p-3 sm:p-5">
                 <div className="mx-auto grid max-w-2xl grid-cols-2 gap-3 sm:gap-4">
-                  {CONCEPT_PROJECT.images.map((img) => (
-                    <div
+                  {CONCEPT_PROJECT.images.map((img, index) => (
+                    <button
                       key={img.src}
-                      className="group/mockup overflow-hidden rounded-lg border border-border bg-background transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-border-strong"
+                      type="button"
+                      onClick={() =>
+                        setSelectedImage({
+                          src: img.src,
+                          alt: img.alt,
+                          width: img.width,
+                          height: img.height,
+                          label: `${CONCEPT_PROJECT.name} — Layar ${index + 1}`,
+                        })
+                      }
+                      aria-label={`Perbesar ${img.alt}`}
+                      className="group block w-full cursor-zoom-in overflow-hidden rounded-lg border border-border bg-background transition-colors duration-200 hover:border-border-strong focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
                     >
                       <div className="relative aspect-[9/19] w-full overflow-hidden">
                         <Image
@@ -155,24 +196,28 @@ export default function ProjectSection() {
                           alt={img.alt}
                           fill
                           sizes="(max-width: 639px) 44vw, 310px"
-                          className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/mockup:scale-[1.015]"
+                          className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015]"
                         />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute right-2.5 bottom-2.5 translate-y-1 rounded-md border border-[#27272A] bg-[#09090B]/85 px-2.5 py-1 text-xs text-[#F4F4F5] opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100"
+                        >
+                          Perbesar ↗
+                        </span>
                       </div>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>
             </div>
           </article>
-        </ScrollReveal>
-
-        <ScrollReveal delay={140}>
-          <p className="mt-5 text-center text-xs text-subtle sm:text-left sm:text-sm">
-            Proyek-proyek web dan desain antarmuka lainnya sedang dalam tahap
-            pengembangan.
-          </p>
-        </ScrollReveal>
+        </Reveal>
       </div>
+
+      <ImageLightbox
+        image={selectedImage}
+        onClose={() => setSelectedImage(null)}
+      />
     </section>
   );
 }

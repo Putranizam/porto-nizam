@@ -1,5 +1,8 @@
-import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
-import ScrollReveal from "@/components/ScrollReveal";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Check, Mail, MessageCircle } from "lucide-react";
+import Reveal from "@/components/Reveal";
 import { SITE_CONFIG } from "@/lib/data";
 
 function GitHubIcon({ className }: { className?: string }) {
@@ -39,38 +42,58 @@ function InstagramIcon({ className }: { className?: string }) {
   );
 }
 
-const SOCIAL_LINKS = [
-  {
-    label: "WhatsApp",
-    href: SITE_CONFIG.whatsappUrl,
-    icon: MessageCircle,
-    external: true,
-  },
-  {
-    label: "Email",
-    href: SITE_CONFIG.email,
-    icon: Mail,
-    external: false,
-  },
+const EXTERNAL_LINKS = [
   {
     label: "GitHub",
     href: SITE_CONFIG.githubUrl,
     icon: GitHubIcon,
-    external: true,
   },
   {
     label: "Instagram",
     href: SITE_CONFIG.instagramUrl,
     icon: InstagramIcon,
-    external: true,
   },
 ];
 
 export default function ContactFooter() {
+  const [copied, setCopied] = useState(false);
+  const timeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current !== null) {
+        window.clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE_CONFIG.emailLabel);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = SITE_CONFIG.emailLabel;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+
+    setCopied(true);
+    if (timeoutRef.current !== null) {
+      window.clearTimeout(timeoutRef.current);
+    }
+    timeoutRef.current = window.setTimeout(() => {
+      setCopied(false);
+    }, 2000);
+  };
+
   return (
-    <footer id="kontak" className="border-t border-border">
-      <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 md:py-20">
-        <ScrollReveal>
+    <footer id="kontak" className="border-t border-[#18181B]">
+      <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-24">
+        <Reveal>
           <p className="text-xl font-medium tracking-tight text-foreground sm:text-2xl">
             Punya ide website yang ingin dibangun?{" "}
             <a
@@ -86,17 +109,48 @@ export default function ContactFooter() {
               />
             </a>
           </p>
-        </ScrollReveal>
+        </Reveal>
 
-        <ScrollReveal delay={70}>
+        <Reveal delay={60}>
           <div className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3">
-            {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
+            <a
+              href={SITE_CONFIG.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-muted transition-[color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:text-foreground"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>WhatsApp</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              aria-label={
+                copied
+                  ? "Alamat email tersalin"
+                  : `Salin alamat email ${SITE_CONFIG.emailLabel}`
+              }
+              className={`inline-flex cursor-pointer items-center gap-2 text-sm transition-colors duration-200 ${
+                copied
+                  ? "font-mono text-xs text-accent"
+                  : "text-muted hover:text-foreground"
+              }`}
+            >
+              {copied ? (
+                <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+              <span>{copied ? "Tersalin ✓" : "Email"}</span>
+            </button>
+
+            {EXTERNAL_LINKS.map(({ label, href, icon: Icon }) => (
               <a
                 key={label}
                 href={href}
-                {...(external
-                  ? { target: "_blank", rel: "noopener noreferrer" }
-                  : {})}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm text-muted transition-[color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-px hover:text-foreground"
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -104,15 +158,15 @@ export default function ContactFooter() {
               </a>
             ))}
           </div>
-        </ScrollReveal>
+        </Reveal>
 
-        <ScrollReveal delay={120}>
+        <Reveal delay={100}>
           <div className="mt-10 border-t border-border pt-6">
             <p className="text-xs text-subtle">
               © 2026 {SITE_CONFIG.fullName}.
             </p>
           </div>
-        </ScrollReveal>
+        </Reveal>
       </div>
     </footer>
   );
